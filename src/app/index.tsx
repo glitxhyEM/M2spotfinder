@@ -28,6 +28,17 @@ function getDevMenuHint() {
   );
 }
 
+function getHealthConnectStatus() {
+  if (Platform.OS === 'android') {
+    return <ThemedText type="small">Supported on Android</ThemedText>;
+  }
+  return (
+    <ThemedText type="small">
+      Android-only feature (unavailable on {Platform.OS})
+    </ThemedText>
+  );
+}
+
 export default function HomeScreen() {
   return (
     <ThemedView style={styles.container}>
@@ -49,6 +60,7 @@ export default function HomeScreen() {
             hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
           />
           <HintRow title="Dev tools" hint={getDevMenuHint()} />
+          <HintRow title="Health Connect" hint={getHealthConnectStatus()} />
           <HintRow
             title="Fresh start"
             hint={<ThemedText type="code">npm run reset-project</ThemedText>}
